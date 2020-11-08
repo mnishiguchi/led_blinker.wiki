@@ -63,7 +63,7 @@ Application.started_applications
 
 ### LedBlinker.PwmScheduler
 
-- A GenServer that schedules the timing of the Pulse Width Modulationo (PWM)
+- A GenServer that schedules the timing of the Pulse Width Modulation (PWM)
 
 ### LedBlinker.Led
 
