@@ -44,18 +44,19 @@ Application.started_applications
 
 ### LedBlinker.ProcessRegistry
 
-- the process registry for this system
-- allows processes to be registered with a standardized via-tuple
+- The process registry for this system
+- Allows processes to be registered with a standardized via-tuple
+- Registry is useful when we need to register multiple processes of the same GenServer module
 
 ### LedBlinker.LedControllerCache
 
-- a DynamicSupervisor that starts and maintains LedController processes on demand
-- the user obtains LedController processes through the `LedControllerCache`
+- A DynamicSupervisor that starts and maintains LedController processes on demand
+- The user obtains LedController processes through the `LedControllerCache`
 
 ### LedBlinker.LedController
 
 - A GenServer controls a given LED.
-- each process serves as a synchronization point for one LED.
+- Each process serves as a synchronization point for one LED
 
 ### LedBlinker.BlinkScheduler
 
@@ -64,6 +65,9 @@ Application.started_applications
 ### LedBlinker.PwmScheduler
 
 - A GenServer that schedules the timing of the Pulse Width Modulation (PWM)
+- PWM using GIPO does not seem to be a good idea according to
+
+> [If you're trying to drive a servo or dim an LED, look into PWM. Many platforms have PWM hardware and you won't tax your CPU at all. If your platform is missing a PWM, several chips are available that take I2C commands to drive a PWM output.](https://github.com/elixir-circuits/circuits_gpio#i-tried-turning-on-and-off-a-gpio-as-fast-as-i-could-why-was-it-slow)
 
 ### LedBlinker.Led
 
